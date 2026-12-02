@@ -36,7 +36,7 @@ public class UeUnitTests
         mockFactory.Setup(facto=>facto.UeRepository()).Returns(mockParcours.Object);
         
         // Création du use case en utilisant le mock comme datasource
-        CreateUeUseCase useCase=new CreateUeUseCase(mockFactory.Object.UeRepository());
+        CreateUeUseCase useCase=new CreateUeUseCase(mockFactory.Object);
         
         // Appel du use case
         var ueTest=await useCase.ExecuteAsync(ueAvant);

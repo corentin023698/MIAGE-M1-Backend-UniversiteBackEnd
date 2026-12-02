@@ -1,11 +1,12 @@
 ﻿using UniversiteDomain.DataAdapters;
+using UniversiteDomain.DataAdapters.DataAdaptersFactory;
 using UniversiteDomain.Entities;
 using UniversiteDomain.Exceptions.ParcoursExceptions;
 using UniversiteDomain.Exceptions.UeExceptions;
 
 namespace UniversiteDomain.UseCases.UeUsesCases.Create;
 
-public class CreateUeUseCase(IUeRepository ueRepository)
+public class CreateUeUseCase(IRepositoryFactory repositoryFactory)
 {
     public async Task<Ue> ExecuteAsync(string intitule, String numeroUe)
     {
@@ -15,8 +16,8 @@ public class CreateUeUseCase(IUeRepository ueRepository)
     public async Task<Ue> ExecuteAsync(Ue ue)
     {
         await CheckBusinessRules(ue);
-        Ue u = await ueRepository.CreateAsync(ue);
-        ueRepository.SaveChangesAsync().Wait();
+        Ue u = await repositoryFactory.UeRepository().CreateAsync(ue);
+        repositoryFactory.UeRepository().SaveChangesAsync().Wait();
         return u;
     }
     
@@ -25,9 +26,9 @@ public class CreateUeUseCase(IUeRepository ueRepository)
         ArgumentNullException.ThrowIfNull(ue);
         ArgumentNullException.ThrowIfNull(ue.NumeroUe);
         ArgumentNullException.ThrowIfNull(ue.Intitule);
-        ArgumentNullException.ThrowIfNull(ueRepository);
+        ArgumentNullException.ThrowIfNull(repositoryFactory);
         
-        List<Ue> existe = await ueRepository.FindByConditionAsync(u=>u.NumeroUe.Equals(ue.NumeroUe));
+        List<Ue> existe = await repositoryFactory.UeRepository().FindByConditionAsync(u=>u.NumeroUe.Equals(ue.NumeroUe));
 
         if (existe is {Count:>0}) throw new DuplicateUeException(ue.NumeroUe+ " - ce numéro d'UE existe déjà");
         

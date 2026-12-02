@@ -1,13 +1,15 @@
 ﻿using UniversiteDomain.DataAdapters.DataAdaptersFactory;
 using UniversiteDomain.Entities;
-using UniversiteDomain.Entities.SecurityEntities;
+// TODO
+//using UniversiteDomain.Entities.SecurityEntities;
 using UniversiteDomain.UseCases.EtudiantUseCases.Create;
 using UniversiteDomain.UseCases.NoteUsesCases;
 using UniversiteDomain.UseCases.NoteUsesCases.Create;
 using UniversiteDomain.UseCases.ParcoursUseCase.Create;
 using UniversiteDomain.UseCases.ParcoursUseCases.EtudiantDansParcours;
 using UniversiteDomain.UseCases.ParcoursUseCases.UeDansParcours;
-using UniversiteDomain.UseCases.SecurityUseCases;
+// TODO
+//using UniversiteDomain.UseCases.SecurityUseCases;
 using UniversiteDomain.UseCases.UeUsesCases.Create;
 
 namespace UniversiteDomain.JeuxDeDonnees;
@@ -42,7 +44,7 @@ public class BasicBdBuilder(IRepositoryFactory repositoryFactory) : BdBuilder(re
 
     private readonly Parcours[] _parcours =
     [
-        new Parcours { Id=1,NomParcours = "M1", AnneeFormation = 1 },
+        new Parcours { Id=1,NomParcours = "M01", AnneeFormation = 1 },
         new Parcours { Id=2,NomParcours = "OSIE", AnneeFormation = 2 },
         new Parcours { Id=3,NomParcours = "ITD", AnneeFormation = 2 },
         new Parcours { Id=4,NomParcours = "IDD", AnneeFormation = 2 }
